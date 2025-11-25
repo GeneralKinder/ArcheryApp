@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    x:Name="TrainingsPageRoot"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:ArcheryApplication.ViewModels"
+    x:Class="ArcheryApplication.Views.TrainingsPage"
+    Title="Тренування"
+    BackgroundColor="#193039">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem 
+            IconImageSource="addbutton.png"
+            Command="{Binding AddTrainingCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid Padding="20">
+        <CollectionView ItemsSource="{Binding Trainings}"
+                        SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <!-- 
+                        ВАЖЛИВО: Grid має бути прозорим, але мати колір (Transparent), 
+                        щоб ловити кліки. Без BackgroundColor клік може не спрацювати на пустому місці.
+                    -->
+                    <Grid Padding="0,0,0,10" BackgroundColor="Transparent">
+
+                        <!-- 1. Жест тепер висить на Grid (контейнері) -->
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnItemTapped" />
+                        </Grid.GestureRecognizers>
+
+                        <!-- 
+                             2. InputTransparent="True" - ЦЕ ГОЛОВНЕ ВИПРАВЛЕННЯ ДЛЯ ANDROID.
+                             Це змушує Frame ігнорувати дотики, пропускаючи їх на Grid.
+                        -->
+                        <Frame 
+                            InputTransparent="True"
+                            BackgroundColor="White"
+                            CornerRadius="12"
+                            Padding="15"
+                            HasShadow="True"
+                            BorderColor="Transparent">
+
+                            <Frame.Shadow>
+                                <Shadow Brush="Black" Opacity="0.25" Offset="5,5" Radius="10"/>
+                            </Frame.Shadow>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout>
+                                    <Label 
+                                        Text="Тренування"
+                                        FontSize="18"
+                                        TextColor="Black"
+                                        FontAttributes="Bold"/>
+
+                                    <Label 
+                                        Text="{Binding StartTime, StringFormat='{0:dd MMM yyyy р.}'}"
+                                        FontSize="14"
+                                        TextColor="#666666"/>
+                                </VerticalStackLayout>
+
+                                <StackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label 
+                                        Text="{Binding TotalScore}"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        TextColor="Black"
+                                        HorizontalTextAlignment="End"/>
+
+                                    <Label 
+                                        Text="{Binding MaxTotalScore, StringFormat='з {0}'}"
+                                        FontSize="12"
+                                        TextColor="#666666"
+                                        HorizontalTextAlignment="End"/>
+                                </StackLayout>
+                            </Grid>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </Grid>
+</ContentPage>

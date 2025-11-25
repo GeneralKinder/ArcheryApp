@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ArcheryApplication.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="ArcheryApplication.Views.BowsPage"
+             Title="Редактор луків"
+             BackgroundColor="#193039">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem IconImageSource="addbutton.png" 
+                     Command="{Binding AddBowCommand}"/>
+    </ContentPage.ToolbarItems>
+    <VerticalStackLayout>
+
+
+        <CollectionView ItemsSource="{Binding Bows}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="12" 
+                           Padding="10" 
+                           Margin="10" 
+                           Background="White" 
+                           HasShadow="True">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer 
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type local:BowsViewModel}}, Path=OpenDetailsCommand}"
+                                CommandParameter="{Binding Id}" />
+                        </Frame.GestureRecognizers>
+
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Name}" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="Black"/>
+                            <Label Text="{Binding Description}" 
+                                   FontSize="15" 
+                                   TextColor="#6C7A80"/>
+                            <Frame BackgroundColor="{StaticResource Primary}" 
+                                   Padding="4" 
+                                   CornerRadius="6" 
+                                   IsVisible="{Binding IsCurrent}">
+                                <Label Text="Поточний лук" 
+                                       TextColor="White"/>
+                            </Frame>
+                            <Button Text="Зробити поточним" 
+                                    TextColor="{StaticResource BackgroundLight}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:BowsViewModel}}, Path=MakeCurrentBowCommand}" 
+                                    CommandParameter="{Binding .}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" 
+                                                 Binding="{Binding IsCurrent}" 
+                                                 Value="True">
+                                        <Setter Property="IsVisible" 
+                                                Value="False"/>
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                           
+                        </VerticalStackLayout>
+                    </Frame>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

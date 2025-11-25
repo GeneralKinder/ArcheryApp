@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ArcheryApplication.Views.BowDetailsPage"
+             Title="Опис лука"
+             BackgroundColor="#193039">
+    <ScrollView>
+        <VerticalStackLayout Padding="25" 
+                             Spacing="20">
+            <Frame Padding="23" 
+                   Margin="10" 
+                   CornerRadius="15" 
+                   BackgroundColor="White" 
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="{Binding Bow.Name}" 
+                       FontSize="26" 
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"/>
+                    <Label Text="{Binding DescriptionShort}" 
+                       FontSize="15" 
+                       TextColor="#6C7A80" 
+                       LineBreakMode="WordWrap"/>
+                    <Label Text="{Binding ToggleDescriptionText}"
+                       TextColor="{StaticResource Primary}"
+                       FontSize="14"
+                       FontAttributes="Bold">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ToggleDescriptionCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                    
+                    <BoxView HeightRequest="1" 
+                             Color="#E0E0E0"/>
+
+                    <Label Text="{Binding Bow.Brand, StringFormat='Бренд: {0}'}" 
+                           FontSize="16" 
+                           TextColor="{StaticResource Primary}"/>
+                    <Label Text="{Binding Bow.DrawWeight, StringFormat='Сила натягу: {0}'}" 
+                           FontSize="16" 
+                           TextColor="{StaticResource Primary}"/>
+                    <Label Text="{Binding Bow.BraceHeight, StringFormat='База лука: {0}'}" 
+                           FontSize="16" 
+                           TextColor="{StaticResource Primary}"/>
+                    <Label Text="{Binding Bow.Tiller, StringFormat='Тіллер: {0}'}" 
+                           FontSize="16" 
+                           TextColor="{StaticResource Primary}"/>
+                    <Label Text="{Binding Bow.Limbs, StringFormat='Плечі: {0}'}" 
+                           FontSize="16" 
+                           TextColor="{StaticResource Primary}"/>
+                    <Label Text="{Binding Bow.Sight, StringFormat='Приціл: {0}'}" 
+                           FontSize="16" 
+                           TextColor="{StaticResource Primary}"/>
+                </VerticalStackLayout>
+            </Frame>
+            <Button Text="Редагувати"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="50"
+                Command="{Binding EditCommand}"/>
+            <Button Text="Видалити" 
+                BackgroundColor="#e32a46"
+                TextColor="White"
+                Command="{Binding DeleteCommand}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

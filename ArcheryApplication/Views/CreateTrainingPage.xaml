@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ArcheryApplication.Views.CreateTrainingPage"
+             Title="CreateTrainingPage"
+             BackgroundColor="#193039">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Frame 
+            CornerRadius="20"
+            Padding="20"
+            BackgroundColor="White"
+            HasShadow="True">
+
+                <VerticalStackLayout Spacing="25">
+
+                    <!-- Дистанція -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label 
+                        Text="Дистанція"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource Primary}"/>
+
+                        <Entry 
+                        Text="{Binding Distance}"
+                        Placeholder="Введіть дистанцію"
+                        TextColor="#1d4d60"
+                        PlaceholderColor="#8ca3ab"/>
+                    </VerticalStackLayout>
+
+                    <!-- Розмір мішені -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label 
+                        Text="Розмір мішені"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource Primary}"/>
+
+                        <Entry 
+                        Text="{Binding TargetSize}"
+                        Placeholder="Введіть розмір мішені"
+                        TextColor="#1d4d60"
+                        PlaceholderColor="#8ca3ab"/>
+                    </VerticalStackLayout>
+
+                    <!-- Кількість серій -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label 
+                        Text="Кількість серій"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource Primary}"/>
+
+                        <Entry 
+                        Text="{Binding RoundsCount}"
+                        Placeholder="Кількість серій"
+                        TextColor="#1d4d60"
+                        PlaceholderColor="#8ca3ab"/>
+                    </VerticalStackLayout>
+
+                    <!-- Кількість стріл у серії -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label 
+                        Text="Кількість стріл у серії"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource Primary}"/>
+                        <Picker 
+                        ItemsSource="{Binding ShotsOptions}"
+                        SelectedItem="{Binding SelectedShotsOption}"
+                        Title="Обрати стріли"
+                        TextColor="#1d4d60"
+                        TitleColor="#8ca3ab"/>
+                    </VerticalStackLayout>
+
+                    <!-- Кнопка -->
+                    <Button 
+                    Text="Створити тренування"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Margin="0,10,0,0"
+                    Command="{Binding CreateTrainingCommand}"/>
+
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

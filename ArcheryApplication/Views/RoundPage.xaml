@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ArcheryApplication.ViewModels"
+             x:Class="ArcheryApplication.Views.RoundPage"
+             Title="Введення очок"
+             BackgroundColor="#193039">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="10">
+
+        <!-- ВЕРХНЯ ЧАСТИНА: Клітинки пострілів -->
+        <Frame Grid.Row="0" BackgroundColor="White" CornerRadius="15" Padding="10" Margin="0,10">
+            <VerticalStackLayout>
+                <Label Text="{Binding CurrentRound.RoundNumber, StringFormat='Раунд {0}'}" 
+                       HorizontalOptions="Center" FontSize="20" TextColor="#193039" FontAttributes="Bold"/>
+
+                <!-- Сітка для відображення очок (6 клітинок) -->
+                <Grid ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="5" Margin="0,10">
+                    <Label Text="{Binding CurrentRound.Shot1}" FontSize="24" HorizontalOptions="Center" TextColor="Black"/>
+                    <Label Grid.Column="1" Text="{Binding CurrentRound.Shot2}" FontSize="24" HorizontalOptions="Center" TextColor="Black"/>
+                    <Label Grid.Column="2" Text="{Binding CurrentRound.Shot3}" FontSize="24" HorizontalOptions="Center" TextColor="Black"/>
+                    <Label Grid.Column="3" Text="{Binding CurrentRound.Shot4}" FontSize="24" HorizontalOptions="Center" TextColor="Black"/>
+                    <Label Grid.Column="4" Text="{Binding CurrentRound.Shot5}" FontSize="24" HorizontalOptions="Center" TextColor="Black"/>
+                    <Label Grid.Column="5" Text="{Binding CurrentRound.Shot6}" FontSize="24" HorizontalOptions="Center" TextColor="Black"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- НИЖНЯ ЧАСТИНА: Клавіатура -->
+        <!-- Зверни увагу: RowDefinitions тепер має 5 зірочок -->
+        <Grid Grid.Row="2" RowDefinitions="*,*,*,*,*" ColumnDefinitions="*,*,*" RowSpacing="10" ColumnSpacing="10" Padding="0,20">
+
+            <!-- Стиль для кнопок -->
+            <Grid.Resources>
+                <Style TargetType="Button">
+                    <Setter Property="FontSize" Value="24"/>
+                    <Setter Property="FontAttributes" Value="Bold"/>
+                    <Setter Property="CornerRadius" Value="10"/>
+                    <Setter Property="HeightRequest" Value="55"/>
+                    <Setter Property="BackgroundColor" Value="#2c5d72"/>
+                    <Setter Property="TextColor" Value="White"/>
+                </Style>
+            </Grid.Resources>
+
+            <!-- Ряд 0: 1-3 -->
+            <Button Grid.Row="0" Grid.Column="0" Text="1" Command="{Binding AddScoreCommand}" CommandParameter="1"/>
+            <Button Grid.Row="0" Grid.Column="1" Text="2" Command="{Binding AddScoreCommand}" CommandParameter="2"/>
+            <Button Grid.Row="0" Grid.Column="2" Text="3" Command="{Binding AddScoreCommand}" CommandParameter="3"/>
+
+            <!-- Ряд 1: 4-6 -->
+            <Button Grid.Row="1" Grid.Column="0" Text="4" Command="{Binding AddScoreCommand}" CommandParameter="4"/>
+            <Button Grid.Row="1" Grid.Column="1" Text="5" Command="{Binding AddScoreCommand}" CommandParameter="5"/>
+            <Button Grid.Row="1" Grid.Column="2" Text="6" Command="{Binding AddScoreCommand}" CommandParameter="6"/>
+
+            <!-- Ряд 2: 7-9 -->
+            <Button Grid.Row="2" Grid.Column="0" Text="7" Command="{Binding AddScoreCommand}" CommandParameter="7"/>
+            <Button Grid.Row="2" Grid.Column="1" Text="8" Command="{Binding AddScoreCommand}" CommandParameter="8"/>
+            <Button Grid.Row="2" Grid.Column="2" Text="9" Command="{Binding AddScoreCommand}" CommandParameter="9"/>
+
+            <!-- Ряд 3: 10, X, 0 -->
+            <Button Grid.Row="3" Grid.Column="0" Text="10" Command="{Binding AddScoreCommand}" CommandParameter="10" BackgroundColor="#f0ad4e" TextColor="Black"/>
+            <Button Grid.Row="3" Grid.Column="1" Text="X" Command="{Binding AddScoreCommand}" CommandParameter="X" BackgroundColor="#f0ad4e" TextColor="Black"/>
+            <Button Grid.Row="3" Grid.Column="2" Text="0" Command="{Binding AddScoreCommand}" CommandParameter="0" BackgroundColor="#8ca3ab"/>
+
+            <!-- Ряд 4: M та Видалити -->
+            <Button Grid.Row="4" Grid.Column="0" Text="M" Command="{Binding AddScoreCommand}" CommandParameter="M" BackgroundColor="#d9534f"/>
+
+            <!-- Кнопка видалення розтягнута на 2 колонки (Grid.ColumnSpan="2") -->
+            <Button Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Text="⌫ Видалити" Command="{Binding DeleteCommand}" BackgroundColor="#d9534f"/>
+
+        </Grid>
+
+        <!-- Кнопка Зберегти -->
+        <Button Grid.Row="1" Text="Зберегти" Command="{Binding SaveCommand}" 
+                VerticalOptions="Center" BackgroundColor="White" TextColor="#193039" FontAttributes="Bold"/>
+
+    </Grid>
+</ContentPage>

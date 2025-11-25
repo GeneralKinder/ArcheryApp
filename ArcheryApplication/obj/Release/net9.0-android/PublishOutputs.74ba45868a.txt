@@ -1,0 +1,3 @@
+D:\Dev\ArcheryApplication\ArcheryApplication\bin\Release\net9.0-android\publish\com.companyname.archeryapplication-Signed.apk
+D:\Dev\ArcheryApplication\ArcheryApplication\bin\Release\net9.0-android\publish\com.companyname.archeryapplication.apk
+D:\Dev\ArcheryApplication\ArcheryApplication\bin\Release\net9.0-android\publish\_Microsoft.Android.Resource.Designer.dll

@@ -1,0 +1,91 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = true
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net9.0-android
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = ArcheryApplication
+build_property.ProjectDir = D:\Dev\ArcheryApplication\ArcheryApplication\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/App.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.App.xaml
+build_metadata.AdditionalFiles.TargetPath = App.xaml
+build_metadata.AdditionalFiles.RelativePath = App.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/AppShell.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.AppShell.xaml
+build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
+build_metadata.AdditionalFiles.RelativePath = AppShell.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/MainPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.MainPage.xaml
+build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
+build_metadata.AdditionalFiles.RelativePath = MainPage.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/Resources/Styles/Colors.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.Resources.Styles.Colors.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Colors.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/Resources/Styles/Styles.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.Resources.Styles.Styles.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Styles.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/Views/BowDetailsPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.Views.BowDetailsPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\BowDetailsPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\BowDetailsPage.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/Views/BowsPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.Views.BowsPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\BowsPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\BowsPage.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/Views/CreateTrainingPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.Views.CreateTrainingPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\CreateTrainingPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\CreateTrainingPage.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/Views/EditBowPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.Views.EditBowPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\EditBowPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\EditBowPage.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/Views/RoundPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.Views.RoundPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\RoundPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\RoundPage.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/Views/TrainingDetailsPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.Views.TrainingDetailsPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\TrainingDetailsPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\TrainingDetailsPage.xaml
+
+[D:/Dev/ArcheryApplication/ArcheryApplication/Views/TrainingsPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ArcheryApplication.Views.TrainingsPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\TrainingsPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\TrainingsPage.xaml
