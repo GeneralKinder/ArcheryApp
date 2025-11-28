@@ -529,3 +529,4 @@ D:\Dev\ArcheryApplication\ArcheryApplication\obj\Debug\net9.0-windows10.0.19041.
 D:\Dev\ArcheryApplication\ArcheryApplication\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\qualifiers.txt
 D:\Dev\ArcheryApplication\ArcheryApplication\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\qualifiers.txt.intermediate
 D:\Dev\ArcheryApplication\ArcheryApplication\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\MultipleQualifiersPerDimensionFound.txt
+D:\Dev\ArcheryApplication\ArcheryApplication\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\ArcheryApplication.sourcelink.json

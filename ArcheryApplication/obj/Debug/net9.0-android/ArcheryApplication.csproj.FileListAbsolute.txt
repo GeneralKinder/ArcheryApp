@@ -1532,3 +1532,4 @@ D:\Dev\ArcheryApplication\ArcheryApplication\obj\Debug\net9.0-android\android\co
 D:\Dev\ArcheryApplication\ArcheryApplication\obj\Debug\net9.0-android\android\marshal_methods.arm64-v8a.o
 D:\Dev\ArcheryApplication\ArcheryApplication\obj\Debug\net9.0-android\android\jni_remap.arm64-v8a.o
 D:\Dev\ArcheryApplication\ArcheryApplication\obj\Debug\net9.0-android\app_shared_libraries\arm64-v8a\libxamarin-app.so
+D:\Dev\ArcheryApplication\ArcheryApplication\obj\Debug\net9.0-android\ArcheryApplication.sourcelink.json

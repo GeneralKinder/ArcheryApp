@@ -25,7 +25,7 @@ namespace ArcheryApplication.ViewModels
             {
                 _trainingId = value;
 
-                Task.Run(async () => await LoadTrainingAsync());
+                _ = LoadTrainingAsync();
             }
         }
 
@@ -59,11 +59,30 @@ namespace ArcheryApplication.ViewModels
 
         public ICommand OpenRoundCommand { get; }
 
+        public ICommand DeleteTrainingCommand { get; }
+
         public TrainingDetailsViewModel(DatabaseServices db)
         {
             _db = db;
          
             OpenRoundCommand = new Command<Round>(async (round) => await OpenRoundAsync(round));
+
+            DeleteTrainingCommand = new Command(async () =>
+            {
+                var confirm = await Shell.Current.DisplayAlert(
+                    "Підтвердження",
+                    "Видалити це тренування?",
+                    "Так",
+                    "Ні"
+                );
+                if (!confirm)
+                    return;
+
+                var trainingToDelete = Training;
+                _db.DeleteTraining(trainingToDelete);
+                await Shell.Current.GoToAsync("..");
+            });
+
         }
 
         public async Task RefreshAsync()
@@ -110,5 +129,8 @@ namespace ArcheryApplication.ViewModels
 
             await Shell.Current.GoToAsync($"{nameof(RoundPage)}?RoundId={round.Id}");
         }
+
+
+
     }
 }
