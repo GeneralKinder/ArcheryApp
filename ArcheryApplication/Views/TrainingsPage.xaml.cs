@@ -20,22 +20,17 @@ public partial class TrainingsPage : ContentPage
         }
     }
 
-    // Обробник кліку
     private async void OnItemTapped(object sender, TappedEventArgs e)
     {
-        // Оскільки Frame прозорий для кліків, sender - це Grid
         var grid = (VisualElement)sender;
 
-        // Отримуємо дані
         var training = grid.BindingContext as Training;
 
         if (training != null && BindingContext is TrainingsViewModel vm)
         {
-            // Ефект натискання (візуальний відгук)
             await grid.FadeTo(0.5, 100);
             await grid.FadeTo(1.0, 100);
 
-            // Виклик команди
             vm.OpenTrainingCommand.Execute(training);
         }
     }

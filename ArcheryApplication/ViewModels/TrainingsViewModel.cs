@@ -10,15 +10,12 @@ namespace ArcheryApplication.ViewModels
     {
         private readonly DatabaseServices _db;
 
-        // Колекція для UI
         public ObservableCollection<Training> Trainings { get; } = new();
 
-        // Команди
         public ICommand LoadDataCommand { get; }
         public ICommand OpenTrainingCommand { get; }
         public ICommand AddTrainingCommand { get; }
 
-        // Властивість для індикатора завантаження (ActivityIndicator)
         private bool _isBusy;
         public bool IsBusy
         {
@@ -26,7 +23,6 @@ namespace ArcheryApplication.ViewModels
             set => SetProperty(ref _isBusy, value);
         }
 
-        // Ми прибираємо логіку з SelectedTraining. Вона тут більше не потрібна для навігації.
         private Training _selectedTraining;
         public Training SelectedTraining
         {
@@ -38,32 +34,24 @@ namespace ArcheryApplication.ViewModels
         {
             _db = db;
 
-            // Ініціалізуємо команди. Зверни увагу: конструктор тепер легкий і швидкий!
             LoadDataCommand = new Command(async () => await LoadTrainingsAsync());
 
-            // Використовуємо Command<T>, щоб приймати об'єкт при кліку
             OpenTrainingCommand = new Command<Training>(async (t) => await OpenTrainingAsync(t));
 
             AddTrainingCommand = new Command(async () => await AddTrainingAsync());
         }
 
-        // Метод тепер асинхронний (Task)
         public async Task LoadTrainingsAsync()
         {
-            if (IsBusy) return; // Захист від подвійного запуску
+            if (IsBusy) return; 
 
             try
             {
                 IsBusy = true;
 
-                // Імітація асинхронності, якщо твій _db синхронний.
-                // В ідеалі, перепиши _db на використання await _context.Trainings.ToListAsync()
                 List<Training> trainingList = await Task.Run(() =>
                 {
                     var list = _db.GetTrainings();
-                    // Вирішення проблеми N+1:
-                    // Краще це робити одним SQL запитом (JOIN), але поки залишимо так, 
-                    // загорнувши в Task.Run, щоб не блокувати UI.
                     foreach (var t in list)
                     {
                         var rounds = _db.GetRoundsForTraining(t.Id);

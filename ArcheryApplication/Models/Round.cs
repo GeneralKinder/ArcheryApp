@@ -1,6 +1,7 @@
 ﻿using SQLite;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
@@ -15,6 +16,9 @@ namespace ArcheryApplication.Models
         public int Id { get; set; }
 
         // зовнішній ключ який вказує до якого тренування належить ця серія
+
+        ObservableCollection<int?> Shots;
+
         [Indexed]
         public int TrainingId { get; set; }
 

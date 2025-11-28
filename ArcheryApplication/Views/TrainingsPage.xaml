@@ -20,10 +20,6 @@
 
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <!-- 
-                        ВАЖЛИВО: Grid має бути прозорим, але мати колір (Transparent), 
-                        щоб ловити кліки. Без BackgroundColor клік може не спрацювати на пустому місці.
-                    -->
                     <Grid Padding="0,0,0,10" BackgroundColor="Transparent">
 
                         <!-- 1. Жест тепер висить на Grid (контейнері) -->
@@ -31,10 +27,6 @@
                             <TapGestureRecognizer Tapped="OnItemTapped" />
                         </Grid.GestureRecognizers>
 
-                        <!-- 
-                             2. InputTransparent="True" - ЦЕ ГОЛОВНЕ ВИПРАВЛЕННЯ ДЛЯ ANDROID.
-                             Це змушує Frame ігнорувати дотики, пропускаючи їх на Grid.
-                        -->
                         <Frame 
                             InputTransparent="True"
                             BackgroundColor="White"

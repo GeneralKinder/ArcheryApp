@@ -1,0 +1,18 @@
+﻿using System.Globalization;
+using Microsoft.Maui.Controls;
+
+namespace ArcheryApplication.Converters
+{
+    public class NullToDashConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return value == null ? "-" : value.ToString();
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return null;
+        }
+    }
+}
